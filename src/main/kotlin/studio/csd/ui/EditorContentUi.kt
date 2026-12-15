@@ -1,33 +1,35 @@
-﻿package studio.csd.ui
+package studio.csd.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Button
+import androidx.compose.material.DropdownMenu
+import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.Surface
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import java.awt.Frame
+
+private val editorMenus = mapOf(
+    "文件(F)" to listOf("新建", "打开", "保存"),
+    "编辑(E)" to listOf("撤销", "重做"),
+    "视图(V)" to listOf("放大", "缩小", "重置缩放"),
+    "工具(T)" to listOf("设置"),
+    "帮助(H)" to listOf("关于")
+)
 
 @Composable
-fun EditorContent(
-    modifier: Modifier
-) {
-
+fun EditorContent(modifier: Modifier) {
+    var openMenu by remember { mutableStateOf<String?>(null) }
     Surface(modifier) {
         Column {
             Row(
@@ -37,11 +39,24 @@ fun EditorContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                LabelBtn("文件(F)",onClick={print("文件！")})
-                LabelBtn("编辑(F)",onClick={print("编辑！")})
-                LabelBtn("试图(F)",onClick={print("试图！")})
-                LabelBtn("工具(F)",onClick={print("工具！")})
-                LabelBtn("帮助(F)",onClick={print("帮助！")})
+                editorMenus.forEach { (title, items) ->
+                    Box {
+                        LabelBtn(title, onClick = { openMenu = title })
+                        DropdownMenu(
+                            expanded = openMenu == title,
+                            onDismissRequest = { openMenu = null }
+                        ) {
+                            items.forEach { item ->
+                                DropdownMenuItem(onClick = {
+                                    openMenu = null
+                                    println(item)
+                                }) {
+                                    Label(item)
+                                }
+                            }
+                        }
+                    }
+                }
             }
             uiSpace()
         }

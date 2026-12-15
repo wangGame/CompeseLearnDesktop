@@ -40,9 +40,9 @@ fun EditorMenu(
 @Composable
 fun LabelBtn(
     text: String,
-    color: Color? = Palette.accent,
+    color: Color? = null,
     shape: Shape = GuiShape.menuShape,
-    pad: Int = 27,
+    pad: Int = 2,
     onClick: () -> Unit = {}
 ) {
     val background = if (color != null) Modifier.background(color, shape) else Modifier
