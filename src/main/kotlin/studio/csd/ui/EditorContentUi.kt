@@ -64,7 +64,14 @@ fun EditorContent(modifier: Modifier) {
                     }
                 }
             }
-            uiSpace()
+            EditorWorkspace(
+                controls = {},
+                resources = {},
+                canvas = {},
+                nodes = {},
+                output = {},
+                properties = {}
+            )
         }
     }
 }
