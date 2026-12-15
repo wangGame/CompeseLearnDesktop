@@ -1,4 +1,4 @@
-﻿package studio.csd.ui
+package studio.csd.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -12,6 +12,7 @@ import java.awt.Frame
 fun Editor(window: Frame) {
     val initialPath by remember { mutableStateOf<String>(""); }
     EditorContent(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
+        window = window
     )
 }

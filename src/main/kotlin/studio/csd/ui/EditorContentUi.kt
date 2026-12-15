@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import studio.csd.ui.theme.Palette
+import java.awt.Window
 
 private val editorMenus = mapOf(
     "文件(F)" to listOf("新建", "打开", "保存"),
@@ -29,7 +30,7 @@ private val editorMenus = mapOf(
 )
 
 @Composable
-fun EditorContent(modifier: Modifier) {
+fun EditorContent(modifier: Modifier, window: Window? = null) {
     var openMenu by remember { mutableStateOf<String?>(null) }
     Surface(modifier) {
         Column {
@@ -66,7 +67,7 @@ fun EditorContent(modifier: Modifier) {
             }
             EditorWorkspace(
                 controls = {},
-                resources = {},
+                resources = { ResourceBrowser(window) },
                 canvas = {},
                 nodes = {},
                 output = {},
