@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import studio.csd.ui.theme.Palette
 
 private val editorMenus = mapOf(
     "文件(F)" to listOf("新建", "打开", "保存"),
@@ -41,15 +42,20 @@ fun EditorContent(modifier: Modifier) {
             ) {
                 editorMenus.forEach { (title, items) ->
                     Box {
-                        LabelBtn(title, onClick = { openMenu = title })
+                        val expanded = openMenu == title
+                        LabelBtn(
+                            title,
+                            color = if (expanded) Palette.accent else null,
+                            onClick = { openMenu = title }
+                        )
                         DropdownMenu(
-                            expanded = openMenu == title,
+                            expanded = expanded,
                             onDismissRequest = { openMenu = null }
                         ) {
                             items.forEach { item ->
                                 DropdownMenuItem(onClick = {
                                     openMenu = null
-                                    println(item)
+
                                 }) {
                                     Label(item)
                                 }

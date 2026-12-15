@@ -46,7 +46,6 @@ fun LabelBtn(
     onClick: () -> Unit = {}
 ) {
     val background = if (color != null) Modifier.background(color, shape) else Modifier
-
     Row(
         background
             .padding(horizontal = pad.dp)
