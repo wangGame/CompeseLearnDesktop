@@ -11,6 +11,7 @@ kotlin {
 dependencies {
     implementation(compose.desktop.currentOs)
     implementation(compose.material)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-desktop:2.8.5")
 }
 
 compose.desktop {

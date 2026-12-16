@@ -10,7 +10,6 @@ import java.awt.Frame
 
 @Composable
 fun Editor(window: Frame) {
-    val initialPath by remember { mutableStateOf<String>(""); }
     EditorContent(
         modifier = Modifier.fillMaxSize(),
         window = window

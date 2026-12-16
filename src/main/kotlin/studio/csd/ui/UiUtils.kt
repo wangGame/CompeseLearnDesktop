@@ -48,10 +48,10 @@ fun LabelBtn(
     val background = if (color != null) Modifier.background(color, shape) else Modifier
     Row(
         background
-            .padding(horizontal = pad.dp)
+            .padding( horizontal = 6.dp)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         Label(text,size = 12)
     }
@@ -85,11 +85,11 @@ fun testEditorMenu(){
 }
 
 @Composable
-fun uiSpace() {
+fun uiSpaceHori(height: Int = 2,color: Color = Palette.line) {
     Spacer(
         modifier = Modifier
             .fillMaxWidth()
-            .height(10.dp)
-            .background(Color.White)
+            .height(height.dp)
+            .background(color)
     )
 }

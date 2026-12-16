@@ -5,6 +5,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 internal object Palette {
+    val menu = Color(0xFFF2B2D30)
+    val menuSubBg = Color(0xFF3A3D46)
     val shell = Color(0xFF141922)
     val panel = Color(0xFF191F29)
     val header = Color(0xFF202733)
