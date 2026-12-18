@@ -26,3 +26,10 @@ tasks.register<JavaExec>("runDocumentPreview") {
     mainClass.set("studio.csd.MainKt")
     classpath = sourceSets["main"].runtimeClasspath
 }
+
+tasks.register<JavaExec>("runBezierEditor") {
+    group = "application"
+    description = "Run the interactive Bezier curve editor"
+    mainClass.set("studio.csd.bezier.BezierEditorKt")
+    classpath = sourceSets["main"].runtimeClasspath
+}
