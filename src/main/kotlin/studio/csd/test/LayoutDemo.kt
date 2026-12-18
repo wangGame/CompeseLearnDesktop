@@ -87,9 +87,12 @@ fun LayoutDemo() {
 private fun Basics() {
     Section("Row：水平排列", "Arrangement 控制主轴，Alignment 控制交叉轴；不同宽度可观察间距差异。") {
         val arrangements = listOf(
-            "Start" to Arrangement.Start, "Center" to Arrangement.Center,
-            "End" to Arrangement.End, "SpaceBetween" to Arrangement.SpaceBetween,
-            "SpaceAround" to Arrangement.SpaceAround, "SpaceEvenly" to Arrangement.SpaceEvenly,
+            "Start" to Arrangement.Start,
+            "Center" to Arrangement.Center,
+            "End" to Arrangement.End,
+            "SpaceBetween" to Arrangement.SpaceBetween,
+            "SpaceAround" to Arrangement.SpaceAround,
+            "SpaceEvenly" to Arrangement.SpaceEvenly,
             "spacedBy" to Arrangement.spacedBy(12.dp)
         )
         arrangements.forEach { (name, arrangement) ->
