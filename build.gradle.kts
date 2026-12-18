@@ -16,7 +16,7 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "studio.csd.workbench.WorkbenchLauncherKt"
+        mainClass = "studio.csd.todo.TodoAppKt"
     }
 }
 
@@ -31,5 +31,11 @@ tasks.register<JavaExec>("runBezierEditor") {
     group = "application"
     description = "Run the interactive Bezier curve editor"
     mainClass.set("studio.csd.bezier.BezierEditorKt")
+    classpath = sourceSets["main"].runtimeClasspath
+}
+
+tasks.register<JavaExec>("runTodo") {
+    group = "application"
+    mainClass.set("studio.csd.todo.TodoAppKt")
     classpath = sourceSets["main"].runtimeClasspath
 }
