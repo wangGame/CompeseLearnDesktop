@@ -1,6 +1,9 @@
 package studio.csd.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.onPointerEvent
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
@@ -79,18 +84,50 @@ fun EditorContent(modifier: Modifier, window: Window? = null) {
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 editorMenusSub.forEach { item ->
+//                    Box(
+//                        modifier = Modifier
+//                            .background(Palette.menuSubBg,GuiShape.menuShape)
+//                            .padding(horizontal = 10.dp)
+//
+//                    ){
+//                        Label(
+//                            item,
+//                            color = Palette.muted
+//                        )
+//                    }
+
+                    var hovered by remember { mutableStateOf(false) }
+
                     Box(
                         modifier = Modifier
-                            .background(Palette.menuSubBg,GuiShape.menuShape)
+                            .background(
+                                color = if (hovered) {
+                                    Palette.active
+                                } else {
+                                    Palette.menuSubBg
+                                },
+                                shape = GuiShape.menuShape
+                            ).border(
+                                width = 1.dp,
+                                color = if (hovered) {
+                                    Palette.accent
+                                } else {
+                                    Color.White
+                                },
+                                shape = GuiShape.menuShape
+                            )
+                            .hoverable(
+                                interactionSource = remember {
+                                    MutableInteractionSource()
+                                }
+                            )
                             .padding(horizontal = 10.dp)
-
-                    ){
+                    ) {
                         Label(
                             item,
                             color = Palette.muted
                         )
                     }
-
                 }
             }
             EditorWorkspace(

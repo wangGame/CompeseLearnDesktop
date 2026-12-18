@@ -13,6 +13,8 @@ class ResourceBrowserModel : ViewModel() {
     private val _selectedIndex = MutableStateFlow<Int?>(null)
     val selectedIndex = _selectedIndex.asStateFlow()
 
+
+
     fun select(index: Int) {
         if (index !in items.indices) return
 
