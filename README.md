@@ -22,3 +22,7 @@
 - `Workbench.kt` 定义工作台布局和面板。调用 `Workbench(state, onEvent, canvas = { ... })` 即可接入自己的状态、命令和画布。
 - `WorkbenchState.kt` 定义界面数据以及 `WorkbenchEvent` 回调。工具栏、节点、资源、属性和时间轴事件从这里对接。
 - `WorkbenchLauncher.kt` 提供演示状态。原有文件预览仍可用 `runDocumentPreview` 启动。
+
+
+git fetch origin
+git checkout feature/layout-demo
