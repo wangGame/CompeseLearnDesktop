@@ -1,5 +1,6 @@
 ﻿package studio.csd.theme.lean
 
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -7,11 +8,21 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.material.Button
+import androidx.compose.material.Card
 import androidx.compose.material.Checkbox
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.ExposedDropdownMenuBox
+import androidx.compose.material.IconButton
+import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.material.RadioButton
+import androidx.compose.material.RangeSlider
+import androidx.compose.material.Slider
 import androidx.compose.material.Text
+import androidx.compose.material.TextButton
 import androidx.compose.material.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -65,13 +76,49 @@ fun MyApp(){
     val textFieldText by lThemeApp.text.collectAsState()
     val outLinetextFieldText by lThemeApp.outLinetextFieldText.collectAsState()
     Column(modifier= Modifier.fillMaxSize().background(color = theme.themeColors.bg)) {
-        ExposedDropdownMenuBox(
-            expanded = false,
-            onExpandedChange = { /* Handle dropdown expansion */ }
-        ) {
 
+//        LazyVerticalGrid(
+//            columns = 10
+//        )
+//
+//
+
+
+        CircularProgressIndicator(
+            progress = lThemeApp.sliderValue.collectAsState().value / 100f,
+            modifier = Modifier.padding(16.dp)
+        )
+
+        LinearProgressIndicator(
+            progress = lThemeApp.sliderValue.collectAsState().value / 100f,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+        )
+
+//        Card(
+//            modifier = Modifier.size(500.dp,500.dp).padding(16.dp).background(color = theme.themeColors.bg),
+//            elevation = 20.dp,
+//
+//        ) {
+//            Text("Current Theme: ")
+//        }
+
+        TextButton(onClick = { lThemeApp.updateTheme(LThemeApp.Dark) }) {
+            Text("Dark")
         }
 
+        IconButton(
+            onClick = { lThemeApp.updateTheme(LThemeApp.Blue) },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Blue")
+        }
+
+       Button(onClick = { lThemeApp.updateTheme(LThemeApp.Light) }) {
+            Text("Light")
+        }
+
+
+        sliderTest(lThemeApp)
         outlinedTextFieldTest(outLinetextFieldText, lThemeApp)
         textFieldTest(textFieldText, lThemeApp)
         buttonSelect(theme, lThemeApp)
@@ -79,6 +126,23 @@ fun MyApp(){
         radioSelect(themeMap, lThemeApp)
 
     }
+}
+
+
+@Composable
+private fun sliderTest(lThemeApp: LThemeViewModel) {
+    Text("Slider Value: ${lThemeApp.sliderValue.collectAsState().value}")
+    Slider(
+        value = lThemeApp.sliderValue.collectAsState().value,
+        onValueChange = { newValue ->
+            lThemeApp.updateSliderValue(newValue)
+            println("Slider value changed: $newValue")
+        },
+        modifier = Modifier.padding(16.dp),
+        steps = 10,
+        valueRange = 0f..100f
+
+    )
 }
 
 @Composable
