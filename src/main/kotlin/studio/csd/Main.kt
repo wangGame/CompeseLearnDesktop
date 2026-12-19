@@ -11,26 +11,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import studio.csd.ui.TomatoUi
 
 private val editorColors = darkColors(primary = Color(0xFF89CFBF))
 
 fun main(args: Array<String>) = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "LibGdxGui",
+        title = "Tomato Editor",
         state = rememberWindowState(width = 1100.dp, height = 700.dp)
     ) {
         MaterialTheme(colors = editorColors) {
-
+            TomatoUi()
         }
     }
 }
 
-@Preview
-@Composable
-fun EditorPreview() {
-    MaterialTheme(colors = editorColors) {
-
-    }
-}
+//@Preview
+//@Composable
+//fun EditorPreview() {
+//    MaterialTheme(colors = editorColors) {
+//        TomatoUi();
+//    }
+//}
 

@@ -11,6 +11,8 @@ kotlin {
 dependencies {
     implementation(compose.desktop.currentOs)
     implementation(compose.material)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-desktop:2.8.5")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.7.3")
 }
 
 compose.desktop {
