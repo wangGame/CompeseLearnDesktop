@@ -9,12 +9,30 @@ import kotlinx.coroutines.flow.asStateFlow
 
 class LThemeViewModel : ViewModel() {
     private var _theme = MutableStateFlow<LThemeApp>(LThemeApp.Light)
-    val theme = _theme.asStateFlow();
+    private val _themeMap = MutableStateFlow<Map<String, LThemeApp>>(
+        mapOf(
+            "Light" to LThemeApp.Light,
+            "Dark" to LThemeApp.Dark,
+            "Blue" to LThemeApp.Blue
+        )
+    )
+    private val _text = MutableStateFlow("");
+    private val _outLinetextFieldText = MutableStateFlow("")
 
-    private var _isDarkMode = MutableStateFlow<Boolean>(false)
-    val isDarkMode = _isDarkMode.asStateFlow()
+    val theme = _theme.asStateFlow();
+    val themeMap = _themeMap.asStateFlow()
+    val text = _text.asStateFlow()
+    val outLinetextFieldText = _outLinetextFieldText.asStateFlow()
 
     fun updateTheme(theme: LThemeApp) {
         _theme.value = theme
+    }
+
+    fun updateText(newText: String) {
+        _text.value = newText
+    }
+
+    fun updateOutLineText(newText: String) {
+        _outLinetextFieldText.value = newText
     }
 }

@@ -11,7 +11,7 @@ sealed class LThemeApp(val themeColors: LThemeColors) {
 
     data object Dark : LThemeApp(
         LThemeColors(
-            bg = Color(0xFF121212)
+            bg = Color(0xFF5F5959)
         )
     )
 

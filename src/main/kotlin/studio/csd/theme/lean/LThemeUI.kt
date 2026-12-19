@@ -9,23 +9,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Button
 import androidx.compose.material.Checkbox
+import androidx.compose.material.ExposedDropdownMenuBox
+import androidx.compose.material.RadioButton
 import androidx.compose.material.Text
+import androidx.compose.material.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
-import studio.csd.ui.model.MainViewModel
 
 
 fun main() = application {
@@ -62,73 +61,120 @@ fun MyApp(){
         ViewModelProvider.create(viewModelStore)[LThemeViewModel::class]
     }
     val theme by lThemeApp.theme.collectAsState()
-
+    val themeMap by lThemeApp.themeMap.collectAsState()
+    val textFieldText by lThemeApp.text.collectAsState()
+    val outLinetextFieldText by lThemeApp.outLinetextFieldText.collectAsState()
     Column(modifier= Modifier.fillMaxSize().background(color = theme.themeColors.bg)) {
+        ExposedDropdownMenuBox(
+            expanded = false,
+            onExpandedChange = { /* Handle dropdown expansion */ }
+        ) {
 
-        Row(modifier = Modifier.fillMaxWidth().background(color = theme.themeColors.bg)) {
-            Button(onClick = {lThemeApp.updateTheme(LThemeApp.Light)}){
-                Text("Light")
-            }
-            Button(onClick = {lThemeApp.updateTheme(LThemeApp.Dark)}){
-                Text("Dark")
-            }
-            Button(onClick = {lThemeApp.updateTheme(LThemeApp.Blue)}){
-                Text("Blue")
-            }
         }
 
-        var checked by remember {
-            mutableStateOf("")
-        }
+        outlinedTextFieldTest(outLinetextFieldText, lThemeApp)
+        textFieldTest(textFieldText, lThemeApp)
+        buttonSelect(theme, lThemeApp)
+        CheckBoxSelect(themeMap, lThemeApp)
+        radioSelect(themeMap, lThemeApp)
 
-        var listOf = listOf<Pair<String, LThemeApp>>(
-            "Light" to LThemeApp.Light,
-            "Dark" to LThemeApp.Dark,
-            "Blue" to LThemeApp.Blue
-        )
-//        for (app in listOf) {
-//            Row(
-//                Modifier.clickable(onClick = {
-//                    checked = app.first
-//                }).padding(16.dp),
-//            ) {
-//
-//                Checkbox(
-//                    checked = checked == app.first,
-//                    onCheckedChange = {
-//                        if (app.first == checked) {
-//                            lThemeApp.updateTheme(app.second)
-//                        }
-//                    }
-//                )
-//                Text(app.first)
-//            }
-//        }
-        for (app in listOf) {
-            Row(
-                Modifier
-                    .clickable {
-                        lThemeApp.updateTheme(app.second)
-                    }
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = lThemeApp.theme.value == app.second,
-                    onCheckedChange = {
-                        if (it) {
-                            lThemeApp.updateTheme(app.second)
-                        }
+    }
+}
+
+@Composable
+private fun outlinedTextFieldTest(outLinetextFieldText: String, lThemeApp: LThemeViewModel) {
+    androidx.compose.material.OutlinedTextField(
+        value = outLinetextFieldText,
+        onValueChange = { newText ->
+            lThemeApp.updateOutLineText(newText)
+            println("Text changed: $newText")
+        },
+        modifier = Modifier.padding(16.dp)
+    )
+}
+
+@Composable
+private fun textFieldTest(text: String, lThemeApp: LThemeViewModel) {
+    Text(
+        text = "Current Text: $text",
+        modifier = Modifier.padding(16.dp)
+    )
+    TextField(
+        value = text,
+        onValueChange = { newText ->
+            lThemeApp.updateText(newText)
+            println("Text changed: $newText")
+        },
+        modifier = Modifier.padding(16.dp)
+    )
+}
+
+@Composable
+private fun radioSelect(
+    themeMap: Map<String, LThemeApp>,
+    lThemeApp: LThemeViewModel
+) {
+    for (app in themeMap) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable {
+                    lThemeApp.updateTheme(app.value)
+                },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row {
+                RadioButton(
+                    selected = lThemeApp.theme.value == app.value,
+                    onClick = {
+                        lThemeApp.updateTheme(app.value)
                     }
                 )
-
-                Text(app.first)
+                Text(app.key)
             }
-            println("当前主题：${lThemeApp.theme.value}")
-            println("列表主题：${app.second}")
-            println("是否相等：${lThemeApp.theme == app.second.themeColors}")
         }
+    }
+}
 
+@Composable
+private fun CheckBoxSelect(
+    themeMap: Map<String, LThemeApp>,
+    lThemeApp: LThemeViewModel
+) {
+    for (app in themeMap) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable {
+                    lThemeApp.updateTheme(app.value)
+                },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = lThemeApp.theme.value == app.value,
+                onCheckedChange = {
+                    if (it) {
+                        lThemeApp.updateTheme(app.value)
+                    }
+                }
+            )
 
+            Text(app.key)
+        }
+    }
+}
+
+@Composable
+private fun buttonSelect(theme: LThemeApp, lThemeApp: LThemeViewModel) {
+    Row(modifier = Modifier.fillMaxWidth().background(color = theme.themeColors.bg)) {
+        Button(onClick = { lThemeApp.updateTheme(LThemeApp.Light) }) {
+            Text("Light")
+        }
+        Button(onClick = { lThemeApp.updateTheme(LThemeApp.Dark) }) {
+            Text("Dark")
+        }
+        Button(onClick = { lThemeApp.updateTheme(LThemeApp.Blue) }) {
+            Text("Blue")
+        }
     }
 }
