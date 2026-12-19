@@ -14,6 +14,9 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.*
+import studio.csd.Learn.blue
+import studio.csd.Learn.green
+import studio.csd.Learn.orange
 
 fun main() = application {
     Window(
@@ -27,9 +30,6 @@ fun main() = application {
     }
 }
 
-private val blue = Color(0xFFD5E5FA)
-private val green = Color(0xFFD3EBD9)
-private val orange = Color(0xFFFFDFB9)
 
 @Composable
 private fun Tile(text: String, modifier: Modifier = Modifier, color: Color = blue) {
@@ -101,7 +101,9 @@ private fun Basics() {
                 Modifier.fillMaxWidth().height(58.dp).border(1.dp, Color.Gray),
                 horizontalArrangement = arrangement, verticalAlignment = Alignment.CenterVertically
             ) {
-                Tile("A", Modifier.size(42.dp)); Tile("B", Modifier.size(76.dp, 44.dp), green); Tile(
+                Tile("A", Modifier.size(42.dp));
+                Tile("B", Modifier.size(76.dp, 44.dp), green);
+                Tile(
                 "C",
                 Modifier.size(52.dp, 32.dp),
                 orange
@@ -116,7 +118,8 @@ private fun Basics() {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                Tile("Top"); Tile("Center"); Tile("End", Modifier.align(Alignment.End))
+                Tile("Top"); Tile("Center");
+                Tile("End", Modifier.align(Alignment.End))
             }
             Column(Modifier.weight(2f).fillMaxHeight()) {
                 Tile("固定 36", Modifier.fillMaxWidth().height(36.dp))
